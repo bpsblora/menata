@@ -22,14 +22,3 @@
 @keyframes sikepLight{0%{background-position:100% 0}19%,100%{background-position:0% 0}}
 @keyframes sikepRise{from{opacity:0;transform:translateY(9px)}70%{opacity:1;transform:translateY(-3px)}to{opacity:1;transform:none}}
 @keyframes sikepHop{0%,100%{transform:none}35%{transform:translateY(-4px)}63%{transform:translateY(1px)}81%{transform:translateY(-1px)}}
-.brand .sikep-header-office{display:flex;gap:6px;white-space:nowrap}
-.brand .sikep-header-office::before,.brand .sikep-header-office::after{content:"";flex:1 1 0;max-width:40px;height:1px;background:linear-gradient(90deg,#9fc7e6,#2675ac)}
-.brand .sikep-header-office::after{transform:scaleX(-1)}
-.brand .menata-brand-mark{position:relative;overflow:visible}
-@media(prefers-reduced-motion:no-preference){
-.brand .menata-brand-mark img{animation:sikepLift 5s .35s ease-in-out infinite;transform-origin:50% 85%}
-.brand .menata-brand-mark::before,.brand .menata-brand-mark::after{content:"";position:absolute;pointer-events:none;z-index:1;top:5%;right:3%;width:14px;height:14px;background:#128dd7;clip-path:polygon(50% 0,63% 36%,100% 50%,63% 64%,50% 100%,37% 64%,0 50%,37% 36%);opacity:0;animation:sikepStar 5s .42s ease-in-out infinite}
-.brand .menata-brand-mark::before{right:auto;left:2%;top:29%;width:10px;height:10px;animation-delay:.68s}
-}
-@keyframes sikepLift{0%,26%,100%{transform:none;filter:none}8%{transform:translateY(-5px) scale(1.07);filter:brightness(1.55) saturate(1.25)}14%{transform:translateY(1px) scale(.99)}19%{transform:translateY(-2px) scale(1.025)}}
-@keyframes sikepStar{0%,24%,100%{opacity:0;transform:scale(.15) rotate(-40deg)}9%,13%{opacity:1;transform:scale(1) rotate(0deg)}23%{opacity:0;transform:scale(.3) rotate(45deg)}}
