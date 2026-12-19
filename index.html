@@ -1,5 +1,46 @@
 <!doctype html>
-<html lang="id"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="id"><head>
+  <script data-sikep-version-startup="">window.__sikepVersionStartup=(async function checkVersionAtStartup(win, release2, isNewer, reloadUrl, timeoutMs = 1500) {
+  if (!release2?.id || !release2.sequence || win.performance?.getEntriesByType?.("navigation")?.[0]?.type === "back_forward") return false;
+  let timer, controller, cancel, stopped = false;
+  const stop = () => {
+    stopped = true;
+    cancel?.(null);
+    controller?.abort();
+  };
+  try {
+    controller = new win.AbortController();
+    const cancelled = new Promise((resolve) => {
+      cancel = resolve;
+      timer = win.setTimeout(stop, timeoutMs);
+    });
+    win.addEventListener("pagehide", stop, { once: true });
+    const url = new URL("./version.json", win.location.href);
+    url.searchParams.set("_", String(Date.now()));
+    const probe = (async () => {
+      const response = await win.fetch(url, { cache: "no-store", credentials: "same-origin", signal: controller.signal });
+      return response.ok ? response.json() : null;
+    })();
+    const next = await Promise.race([probe, cancelled]);
+    if (stopped || !isNewer(release2, next)) return false;
+    const target = reloadUrl(win.location.href, next.id);
+    if (target === win.location.href) return false;
+    win.location.replace(target);
+    return true;
+  } catch {
+    return false;
+  } finally {
+    if (timer !== void 0) win.clearTimeout(timer);
+    win.removeEventListener("pagehide", stop);
+  }
+})(window,{"id":"67e6342c99f5c25c0cbd2a14c51e98c3ea9243f4","sequence":78},(function newerRelease(current, next) {
+  return !!current?.id && typeof next?.id === "string" && /^[a-f0-9]{40}$/i.test(next.id) && next.id !== current.id && Number.isSafeInteger(next.sequence) && next.sequence > current.sequence;
+}),(function versionReloadUrl(href, releaseId) {
+  const url = new URL(href);
+  url.searchParams.set("_menata", String(releaseId).slice(0, 12));
+  return url.href;
+}));</script>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow"><title>SIKEP BLORA — Sistem Informasi Kegiatan Pegawai | BPS Kabupaten Blora</title>
 <link rel="icon" type="image/png" sizes="64x64" href="./menata-favicon.png?v=sikep">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -65,7 +106,7 @@ button{font:inherit;cursor:pointer}button:disabled{opacity:.55;cursor:wait}
 @media(max-width:480px){.mp-welcome{padding:23px 20px}.mp-welcome h1{font-size:19px}.mp-logo{width:124px;height:116px}.mp-splash-logo{padding:6px;border-radius:14px}}
 @media(prefers-reduced-motion:reduce){.mp-splash-logo,.mp-splash-title>span,.mp-splash-subtitle,.mp-splash-stage:before,.mp-splash-impact{animation:none}.mp-splash-bps{transform:translate(-50%,-50%) translate(calc(0px - var(--orbit)),0)}.mp-splash-menata{transform:translate(-50%,-50%) translate(var(--orbit),0)}.mp-splash-stage:before,.mp-splash-impact{display:none}.mp-welcome,.mp-splash{transition:none}}
 .mp-entry{overflow-x:hidden;overflow-y:auto;grid-template-columns:minmax(0,1fr)}.mp-brand-word,.mp-welcome h1 .mp-brand-word{font:700 clamp(26px,7vw,38px)/1.18 Georgia,serif;letter-spacing:.018em;color:#062e50;padding:0}.mp-splash-title{font-size:clamp(29px,8vw,55px)}.mp-splash-title>span:nth-child(n){color:#062e50}.mp-splash-title>span:nth-child(n+7){color:#186497}.mp-splash-title>span:nth-child(6){width:.24em}.mp-welcome h1{margin-bottom:5px}.mp-welcome h1 .mp-welcome-kicker{margin-bottom:6px}.mp-brand-subtitle,.mp-welcome .mp-brand-subtitle{display:block;font:600 clamp(12px,3.2vw,15px)/1.45 Poppins,Arial,sans-serif;letter-spacing:0;color:#254963;text-wrap:balance}.mp-brand-subtitle:before,.mp-brand-subtitle:after{display:none}.sikep-office{display:block;margin:7px auto 0;color:#156695;font:italic 700 12px/1.4 Arial,sans-serif;letter-spacing:.055em}.mp-logo{width:145px;height:145px}.mp-welcome{align-self:safe center;min-width:0}.mp-description{margin-bottom:16px}@media(max-height:680px){.mp-logo{height:94px;width:94px}.mp-entry{padding:12px}.mp-welcome{padding:18px}.mp-error:empty{display:none}}.mp-entry:before,.mp-entry:after{display:none}.mp-splash-scene{width:min(100%,460px)}.mp-splash-title{font-size:clamp(22px,7.1vw,52px)}.mp-error:empty{display:none}
-</style>  <script type="module" crossorigin src="./assets/kGkqCY96.js"></script>
+</style>  <script type="module" crossorigin src="./assets/Ckiq7rLx.js"></script>
   <link rel="stylesheet" crossorigin href="./assets/DU7uoMec.css">
   <link rel="stylesheet" href="./sikep-type55.css">
 </head>
